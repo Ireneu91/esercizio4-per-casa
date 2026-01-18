@@ -32,8 +32,8 @@ $dataDir = $_ENV['DATA_DIR'] ?? ($projectRoot . '/data');
 $currency = $_ENV['CURRENCY'] ?? 'EUR';
 $logTransactions = strtolower((string)($_ENV['LOG_TRANSACTIONS'] ?? 'true')) === 'true';
 
-$customersCsv = rtrim($dataDir, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'customers.csv';
-$transactionsCsv = rtrim($dataDir, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'transactions.csv';
+$customersCsv = rtrim($dataDir, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'customers_example.csv';
+$transactionsCsv = rtrim($dataDir, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'transactions_example.csv';
 
 // 3) Costruzione delle dipendenze
 $customerRepo = new CsvCustomerRepository($customersCsv);
@@ -87,10 +87,17 @@ while (true) {
             case '3':
                 $id = ConsoleIO::readNonNegativeInt('Inserisci ID cliente: ');
                 $raw = ConsoleIO::readLine('Importo da depositare (es. 10.50): ');
-                $amount = Money::fromUserInput($raw);
-                $newBalance = $bankTeller->deposit($id, $amount);
-                ConsoleIO::println('Deposito effettuato. Nuovo saldo: ' . $bankTeller->formatMoney($newBalance));
-                break;
+                // se va tutto bene
+                try { 
+                    $amount = Money::fromUserInput($raw);
+                    $newBalance = $bankTeller->deposit($id, $amount);
+                    ConsoleIO::println('Deposito effettuato. Nuovo saldo: ' . $bankTeller->formatMoney($newBalance));
+                    break;
+                // se c'è un errore
+                } catch(\Exception $e){
+                    echo $e->getMessage();
+                }
+                
 
             case '4':
                 $id = ConsoleIO::readNonNegativeInt('Inserisci ID cliente: ');

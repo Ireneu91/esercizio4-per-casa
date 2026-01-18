@@ -39,7 +39,7 @@ final class Money
     {
         $amount = trim($amount);
         if ($amount === '') {
-            return new self(0);
+            throw new \InvalidArgumentException("Inserisci un importo valido.\n");
         }
 
         // Normalizziamo la virgola in punto.
@@ -53,10 +53,10 @@ final class Money
         // Validazione base: solo cifre.
         if ($eurosPart === '' || !ctype_digit(ltrim($eurosPart, '0')) && $eurosPart !== '0') {
             // In caso di input strano, torniamo 0 per non rompere l'esercizio.
-            return new self(0);
+            throw new \InvalidArgumentException("Inserisci un importo valido.\n"); // ho provato a lanciare InvalidArgumentException
         }
         if ($centsPart !== '' && !ctype_digit($centsPart)) {
-            return new self(0);
+            throw new \InvalidArgumentException("Inserisci un importo valido.\n");
         }
 
         $euros = (int)$eurosPart;
