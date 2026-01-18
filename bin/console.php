@@ -53,6 +53,7 @@ while (true) {
     ConsoleIO::println('  2) Mostra saldo cliente');
     ConsoleIO::println('  3) Deposita');
     ConsoleIO::println('  4) Preleva');
+    ConsoleIO::println('  5) Crea nuovo cliente');
     ConsoleIO::println('  0) Esci');
 
     $choice = ConsoleIO::readLine('Scelta: ');
@@ -106,6 +107,27 @@ while (true) {
                 $newBalance = $bankTeller->withdraw($id, $amount);
                 ConsoleIO::println('Prelievo effettuato. Nuovo saldo: ' . $bankTeller->formatMoney($newBalance));
                 break;
+
+            /*
+            2) Quando selezionata:
+            - chiedere nome cliente
+            - chiedere saldo iniziale (usa Money)
+            - generare un nuovo ID (intero) non usato, prendendo il massimo ID nel CSV e aggiungendo 1
+            - salvare il nuovo cliente in data/customers.csv tramite il repository
+            3) Stampare conferma con ID e saldo.
+
+            Criteri di accettazione
+            - Dopo la creazione, il cliente appare nell'elenco.
+            - Il CSV rimane valido e con header.
+            */
+
+            case '5':
+                $customer = ConsoleIO::readLine('Inserisci nome cliente: ');
+                $raw = ConsoleIO::readLine('Inserisci saldo iniziale (es. 10.50): ');
+                $amount = Money::fromUserInput($raw);
+                $newCustomer =  $customerRepo->newCustomer($customer, $amount);
+                break;
+
 
             case '0':
                 ConsoleIO::println('Arrivederci!');

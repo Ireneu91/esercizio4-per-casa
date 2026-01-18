@@ -35,7 +35,7 @@ final class Money
      *
      * Accettiamo formati semplici come "10" oppure "10.50".
      */
-    public static function fromUserInput(string $amount): self
+    public static function fromUserInput(string $amount): self  // self restituisce se stesso, quindi un oggetto
     {
         $amount = trim($amount);
         if ($amount === '') {
@@ -63,7 +63,7 @@ final class Money
         $centsPart = substr(str_pad($centsPart, 2, '0'), 0, 2);
         $cents = (int)$centsPart;
 
-        return new self($euros * 100 + $cents);
+        return new self($euros * 100 + $cents);  // restituisce l'oggetto Money
     }
 
     public function cents(): int

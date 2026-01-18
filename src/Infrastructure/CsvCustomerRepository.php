@@ -157,4 +157,26 @@ final class CsvCustomerRepository implements CustomerRepository
         $account = new Account('ACC-' . $id, Money::fromCents($balanceCents));
         return new Customer($id, $name, $account);
     }
+
+    public function newCustomer(string $customer, Money $saldo): string
+    {
+        $clienti = $this->findAll();
+
+        // 1. Inizializziamo sempre la variabile per evitare il Warning
+        $maxId = 0; 
+
+        foreach ($clienti as $cliente) {
+            // Usiamo il getter dell'oggetto Customer
+            $currentId = $cliente->id(); 
+            
+            if ($currentId > $maxId) {
+                $maxId = $currentId;
+            }
+        }
+
+        $nextId = $maxId + 1;
+
+        // 2. Trasformiamo l'intero in stringa per rispettare il tipo di ritorno ": string"
+        return (string) $nextId;
+        }
 }

@@ -28,7 +28,7 @@ final class ConsoleIO
     public static function readLine(string $prompt): string
     {
         echo $prompt;
-        $line = fgets(STDIN);
+        $line = fgets(STDIN);   // fgets prende quello che scrivo nel terminale
         if ($line === false) {
             return '';
         }

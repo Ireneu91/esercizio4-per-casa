@@ -11,7 +11,10 @@ declare(strict_types=1);
 namespace App\Infrastructure;
 
 use App\Domain\Customer;
+use Exception;
+use App\Domain\Money;
 
+// interfaccia per csv CustomerRepository
 interface CustomerRepository
 {
     /** @return Customer[] */
@@ -23,4 +26,10 @@ interface CustomerRepository
      * Salva l'entita' aggiornando il saldo nel CSV.
      */
     public function save(Customer $customer): void;
+
+    public function newCustomer(string $customer, Money $saldo): string;
+
 }
+
+
+
