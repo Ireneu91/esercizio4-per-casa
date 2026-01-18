@@ -160,23 +160,19 @@ final class CsvCustomerRepository implements CustomerRepository
 
     public function newCustomer(string $customer, Money $saldo): string
     {
-        $clienti = $this->findAll();
+       $clienti = $this->findAll();
 
-        // 1. Inizializziamo sempre la variabile per evitare il Warning
-        $maxId = 0; 
-
-        foreach ($clienti as $cliente) {
-            // Usiamo il getter dell'oggetto Customer
-            $currentId = $cliente->id(); 
+        // Se non ci sono clienti, l'ID di partenza sarà 1
+        if (empty($clienti)) {
+            $nextId = 1;
+        } else {
+            // end() recupera l'ultimo OGGETTO Customer della lista
+            $ultimoCliente = end($clienti);
             
-            if ($currentId > $maxId) {
-                $maxId = $currentId;
-            }
+            // CORREZIONE: Usa l'operatore freccia -> per accedere al metodo dell'oggetto
+            $nextId = $ultimoCliente->id() + 1;
         }
-
-        $nextId = $maxId + 1;
-
-        // 2. Trasformiamo l'intero in stringa per rispettare il tipo di ritorno ": string"
-        return (string) $nextId;
-        }
+            print_r("ID: ".$nextId);
+        return (string) "ID: ".$nextId;  // non la stampa
+    }
 }
